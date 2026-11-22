@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top" id="brand">Portfolio</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow" id="hero-eyebrow"></p>
+        <h1 id="hero-name"></h1>
+        <p class="tagline" id="hero-tagline"></p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn" id="hero-resume" href="#" target="_blank" rel="noopener">Résumé</a>
+        </div>
+      </div>
+      <div class="hero-photo" id="hero-photo"></div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="num">01</span>
+        <h2>Projects</h2>
+        <span class="count" id="project-count"></span>
+      </div>
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-head">
+        <span class="num">02</span>
+        <h2>About</h2>
+      </div>
+      <div class="about">
+        <p id="about-text"></p>
+        <div>
+          <h3 class="mini">Skills &amp; tools</h3>
+          <ul class="chips" id="skills"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-head">
+        <span class="num">03</span>
+        <h2>Contact</h2>
+      </div>
+      <ul class="contact" id="contact-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer"><span id="footer-text"></span></footer>
+
+  <dialog id="project-dialog">
+    <button class="close" id="dialog-close" aria-label="Close">×</button>
+    <div id="dialog-body"></div>
+  </dialog>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

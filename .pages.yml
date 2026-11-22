@@ -1,0 +1,88 @@
+media:
+  input: media
+  output: /media
+
+content:
+  - name: profile
+    label: About Me
+    type: file
+    path: content/profile.json
+    format: json
+    fields:
+      - name: name
+        label: Your name
+        type: string
+      - name: discipline
+        label: Engineering discipline (e.g. Mechanical Engineering)
+        type: string
+      - name: school
+        label: School
+        type: string
+      - name: course
+        label: Class name / number
+        type: string
+      - name: tagline
+        label: One-line headline
+        type: string
+      - name: about
+        label: About you (a short paragraph)
+        type: text
+      - name: photo
+        label: Profile photo
+        type: image
+      - name: skills
+        label: Skills & tools
+        type: string
+        list: true
+      - name: email
+        label: Email
+        type: string
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+      - name: github
+        label: GitHub URL
+        type: string
+      - name: resume
+        label: Résumé (PDF)
+        type: file
+
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Project title
+        type: string
+      - name: date
+        label: Date (e.g. Fall 2026)
+        type: string
+      - name: summary
+        label: Short summary (1–2 sentences, shown on the card)
+        type: text
+      - name: role
+        label: My role
+        type: string
+      - name: tools
+        label: Tools & methods used
+        type: string
+        list: true
+      - name: process
+        label: What I did / design process
+        type: text
+      - name: results
+        label: Results & what I learned
+        type: text
+      - name: cover
+        label: Cover image
+        type: image
+      - name: gallery
+        label: More images
+        type: image
+        list: true
+      - name: link
+        label: Link to report, video or CAD files (optional)
+        type: string
