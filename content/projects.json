@@ -11,27 +11,18 @@
       "CNC machining"
     ],
     "process": "Analyze failure points with physical testing and Ansys simulations, using them to validate hand calculations done in Excel.\nBuild calculators for kinematic models, force analysis, gear ratio selection and safety factors.\nDesign in SolidWorks within the constraints of other subsystems, the FSAE rules and ANSI standards.",
-    "results": "Reworked the small-batch manufacturing process for chassis components, raising turnaround from 2 parts an hour to as many as 20.",
-    "cover": "",
-    "gallery": [],
-    "link": ""
+    "results": "Reworked the small-batch manufacturing process for chassis components, raising turnaround from 2 parts an hour to as many as 20."
   },
   {
-    "title": "TigerRacing Formula SAE EV: Team Member",
+    "title": "TigerRacing Formula SAE EV: Low Voltage Lead",
     "date": "Jan 2025 – Present",
-    "summary": "Designing, building and testing chassis, drivetrain and electrical systems for the team's electric race car.",
     "role": "Team Member",
     "tools": [
-      "Turning",
-      "Milling",
-      "Water jetting",
-      "Low-voltage wiring"
-    ],
-    "process": "Developing an assembly-style drivetrain mounting solution for the 2027 EV to improve packaging and maintenance while adding minimal weight.\nResearching and designing a desktop test bench to troubleshoot, tune and gather empirical data for design decisions.\nMachining frame, suspension and drivetrain mount components, and building the low-voltage box, dashboard and tractive system battery jack.",
-    "results": "Supported track-testing data collection to tune ride height, damping ratio, spring rate and brake bias. Integrated 10+ proprietary and OEM computer systems through the car's low-voltage wiring harness.",
-    "cover": "",
-    "gallery": [],
-    "link": ""
+      "Rapid Harness",
+      "Solidworks: Routing",
+      "Pegboard harness manufacturing",
+      "Soldering"
+    ]
   },
   {
     "title": "LSU Advanced Manufacturing & Machining Facility: Student Machinist",
@@ -43,10 +34,6 @@
       "Manual machining",
       "DRO systems"
     ],
-    "process": "Manufacture parts from engineering drawings and data sheets to tolerances of up to ±0.0005 in.\nMaintain and improve student and machinist tools, including installing new DRO systems on student machines.\nDesign and fabricate one-off parts to maintain and improve the shop.",
-    "results": "",
-    "cover": "",
-    "gallery": [],
-    "link": ""
+    "process": "Manufacture parts from engineering drawings and data sheets to tolerances of up to ±0.0005 in.\nMaintain and improve student and machinist tools, including installing new DRO systems on student machines.\nDesign and fabricate one-off parts to maintain and improve the shop."
   }
 ]
