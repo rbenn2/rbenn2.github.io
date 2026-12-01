@@ -150,3 +150,42 @@ dialog::backdrop { background: rgba(20,26,36,.55); backdrop-filter: blur(3px); }
   .nav nav a { margin-left: 14px; }
   .detail { padding: 22px 22px 32px; }
 }
+
+/* Hero facts: name, major, graduation */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, max-content)); gap: 10px 32px; margin: 0 0 20px; }
+.facts dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.facts dd { margin: 2px 0 0; font-size: 19px; font-weight: 600; }
+.btn.small { padding: 8px 14px; font-size: 13.5px; }
+.btn-row { margin: 16px 0 0; }
+
+/* Documents (PDF viewer / placeholders) */
+.pdf { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; height: 520px; }
+.pdf.tall { height: 760px; }
+.pdf iframe { width: 100%; height: 100%; border: 0; display: block; }
+.hint-box.doc { min-height: 260px; border-radius: var(--radius); }
+.hint-box.doc.tall { min-height: 420px; }
+.zoom img { border-radius: var(--radius); border: 1px solid var(--line); background: var(--paper); width: 100%; height: auto; cursor: zoom-in; }
+
+/* Report */
+.report { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: start; }
+.report-side { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.report-side p { margin: 0 0 14px; white-space: pre-line; }
+.report-side .mini { margin: 18px 0 6px; }
+.doc-title { font-family: var(--display); font-size: 22px; margin: 0; line-height: 1.25; }
+
+/* Drawings */
+#hand-drawing { margin-bottom: 56px; }
+.drawing-head { margin-bottom: 18px; }
+.drawing-head .eyebrow { margin-bottom: 4px; }
+.drawing-head h3 { font-family: var(--display); font-size: 26px; margin: 0; }
+.drawing-head p { margin: 8px 0 0; color: #4b5363; white-space: pre-line; }
+.pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+.pair figure { margin: 0; }
+.pair figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; text-transform: uppercase; letter-spacing: .06em; }
+
+@media (max-width: 860px) {
+  .report, .pair { grid-template-columns: 1fr; }
+  .pdf, .pdf.tall { height: 480px; }
+  .nav nav { display: none; }
+}
+.zoom { display: block; }

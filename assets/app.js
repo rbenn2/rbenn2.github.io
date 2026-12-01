@@ -1,4 +1,4 @@
-// Loads your content from content/profile.json and content/projects.json
+// Loads your content from content/profile.json, me1212.json and projects.json
 // and fills in the page. Empty fields show a grey hint so you can see
 // where each piece goes. You normally never need to edit this file.
 
@@ -48,19 +48,86 @@
     }
   }
 
+
+  const isPdf = (p) => /\.pdf($|\?)/i.test(String(p || ""));
+
+  // Shows a PDF inline (with an "Open" button for phones) or an image.
+  function fileView(path, label, hint, tall) {
+    if (!has(path)) return el("div", { class: "hint-box doc" + (tall ? " tall" : ""), text: hint });
+    if (isPdf(path)) {
+      const wrap = el("div", { class: "pdf" + (tall ? " tall" : "") });
+      const obj = el("iframe", { src: src(path), title: label || "PDF", loading: "lazy" });
+      wrap.appendChild(obj);
+      return wrap;
+    }
+    return el("a", { href: src(path), target: "_blank", rel: "noopener", class: "zoom" }, [el("img", { src: src(path), alt: label || "" })]);
+  }
+
+  function openBtn(path, text) {
+    return has(path) ? el("a", { class: "btn small", href: src(path), target: "_blank", rel: "noopener", text }) : null;
+  }
+
+  function renderResume(path) {
+    const body = $("resume-body"), act = $("resume-actions");
+    body.innerHTML = ""; act.innerHTML = "";
+    body.appendChild(fileView(path, "Résumé", "Upload your résumé PDF in Pages CMS → About Me & Résumé", true));
+    const b = openBtn(path, "Open / download PDF");
+    if (b) act.appendChild(b);
+  }
+
+  function para(text, hint) {
+    return el("p", { class: has(text) ? "" : "hint", text: has(text) ? text : hint });
+  }
+
+  function renderME1212(d) {
+    d = d || {};
+    const r = d.report || {};
+    const rb = $("report-body");
+    rb.innerHTML = "";
+    const side = el("div", { class: "report-side" }, [
+      el("h3", { class: "doc-title" + (has(r.title) ? "" : " hint"), text: has(r.title) ? r.title : "Report title / product reverse engineered" }),
+      el("h4", { class: "mini", text: "Team" }),
+      para(r.team, "List your teammates here to credit their work."),
+      el("h4", { class: "mini", text: "My contributions" }),
+      para(r.responsibilities, "Explain which sections of the report you were directly responsible for (e.g. the introduction, the material analysis, the drawings)."),
+    ]);
+    const ob = openBtn(r.file, "Open full report (PDF)");
+    if (ob) side.appendChild(el("p", { class: "btn-row" }, [ob]));
+    rb.appendChild(el("div", { class: "report" }, [side, fileView(r.file, "Reverse Engineering report", "Upload your team's report PDF", true)]));
+
+    drawingBlock($("hand-drawing"), d.handDrawing, "Hand-drawn dimensioned drawing", "Individual teardown project");
+    drawingBlock($("fusion-drawing"), d.fusionDrawing, "Fusion 360 technical drawing", "Group reverse engineering project");
+  }
+
+  function drawingBlock(host, x, kind, origin) {
+    x = x || {};
+    host.innerHTML = "";
+    const head = el("div", { class: "drawing-head" }, [
+      el("span", { class: "eyebrow", text: kind + " · " + origin }),
+      el("h3", { class: has(x.component) ? "" : "hint", text: has(x.component) ? x.component : "Component name" }),
+    ]);
+    if (has(x.notes)) head.appendChild(el("p", { text: x.notes }));
+    host.appendChild(head);
+    const pair = el("div", { class: "pair" }, [
+      el("figure", null, [fileView(x.drawing, kind, "Upload your " + kind.toLowerCase()), el("figcaption", { text: kind })]),
+      el("figure", null, [fileView(x.photo, "Photo of " + (x.component || "component"), "Upload a photo of the component"), el("figcaption", { text: "Photograph of the component" })]),
+    ]);
+    host.appendChild(el("div", { class: "drawing" }, [pair]));
+    const ob = openBtn(x.drawing, "Open drawing full size");
+    if (ob) host.appendChild(el("p", { class: "btn-row" }, [ob]));
+  }
+
   function renderProfile(p) {
     const name = has(p.name) ? p.name : "";
     document.title = name ? name + " — Engineering Portfolio" : "Engineering Portfolio";
     $("brand").textContent = name || "Your Name";
 
-    const eyebrow = [p.discipline, p.school].filter(has).join(" · ");
-    fill($("hero-eyebrow"), eyebrow, "Your discipline · Your school");
     fill($("hero-name"), name, "Your Name");
+    fill($("hero-major"), p.major, "Your major");
+    fill($("hero-grad"), p.graduation, "e.g. May 2030");
+    fill($("hero-school"), p.school, "Your school");
     fill($("hero-tagline"), p.tagline, "A one-line headline about the kind of engineer you are.");
-
-    const resume = $("hero-resume");
-    if (has(p.resume)) resume.href = src(p.resume);
-    else resume.style.display = "none";
+    renderResume(p.resume);
 
     const photo = $("hero-photo");
     photo.innerHTML = "";
@@ -89,8 +156,8 @@
       contact.appendChild(li);
     });
 
-    const course = has(p.course) ? " · " + p.course : "";
-    $("footer-text").textContent = "© " + new Date().getFullYear() + " " + (name || "Your Name") + course;
+    const school = has(p.school) ? " · " + p.school : "";
+    $("footer-text").textContent = "© " + new Date().getFullYear() + " " + (name || "Your Name") + school;
   }
 
   function renderProjects(projects) {
@@ -168,8 +235,9 @@
   $("dialog-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
-  Promise.all([load("content/profile.json", {}), load("content/projects.json", [])]).then(([profile, projects]) => {
+  Promise.all([load("content/profile.json", {}), load("content/projects.json", []), load("content/me1212.json", {})]).then(([profile, projects, me]) => {
     renderProfile(profile || {});
+    renderME1212(me || {});
     renderProjects(Array.isArray(projects) ? projects : []);
   });
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engineering Portfolio</title>
-<meta name="description" content="Engineering portfolio">
+<meta name="description" content="Mechanical engineering portfolio">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -14,30 +14,62 @@
   <header class="nav">
     <a class="brand" href="#top" id="brand">Portfolio</a>
     <nav>
+      <a href="#resume">Résumé</a>
+      <a href="#reverse-engineering">Reverse Eng.</a>
+      <a href="#drawings">Drawings</a>
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow" id="hero-eyebrow"></p>
         <h1 id="hero-name"></h1>
+        <dl class="facts">
+          <div><dt>Major</dt><dd id="hero-major"></dd></div>
+          <div><dt>Anticipated graduation</dt><dd id="hero-grad"></dd></div>
+          <div id="hero-school-row"><dt>School</dt><dd id="hero-school"></dd></div>
+        </dl>
         <p class="tagline" id="hero-tagline"></p>
         <div class="hero-actions">
-          <a class="btn primary" href="#projects">See my work</a>
-          <a class="btn" id="hero-resume" href="#" target="_blank" rel="noopener">Résumé</a>
+          <a class="btn primary" href="#reverse-engineering">See my work</a>
+          <a class="btn" href="#resume">Résumé</a>
         </div>
       </div>
       <div class="hero-photo" id="hero-photo"></div>
     </section>
 
-    <section id="projects" class="section">
+    <section id="resume" class="section">
       <div class="section-head">
         <span class="num">01</span>
-        <h2>Projects</h2>
+        <h2>Résumé</h2>
+        <span class="count" id="resume-actions"></span>
+      </div>
+      <div id="resume-body"></div>
+    </section>
+
+    <section id="reverse-engineering" class="section">
+      <div class="section-head">
+        <span class="num">02</span>
+        <h2>Reverse Engineering Report</h2>
+      </div>
+      <div id="report-body"></div>
+    </section>
+
+    <section id="drawings" class="section">
+      <div class="section-head">
+        <span class="num">03</span>
+        <h2>Technical Drawings</h2>
+      </div>
+      <div id="hand-drawing"></div>
+      <div id="fusion-drawing"></div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="num">04</span>
+        <h2>Other Projects</h2>
         <span class="count" id="project-count"></span>
       </div>
       <div class="grid" id="project-grid"></div>
@@ -45,8 +77,8 @@
 
     <section id="about" class="section">
       <div class="section-head">
-        <span class="num">02</span>
-        <h2>About</h2>
+        <span class="num">05</span>
+        <h2>About &amp; Contact</h2>
       </div>
       <div class="about">
         <p id="about-text"></p>
@@ -54,13 +86,6 @@
           <h3 class="mini">Skills &amp; tools</h3>
           <ul class="chips" id="skills"></ul>
         </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="section-head">
-        <span class="num">03</span>
-        <h2>Contact</h2>
       </div>
       <ul class="contact" id="contact-list"></ul>
     </section>

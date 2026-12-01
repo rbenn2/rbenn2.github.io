@@ -4,7 +4,7 @@ media:
 
 content:
   - name: profile
-    label: About Me
+    label: About Me & Résumé
     type: file
     path: content/profile.json
     format: json
@@ -12,18 +12,21 @@ content:
       - name: name
         label: Your name
         type: string
-      - name: discipline
-        label: Engineering discipline (e.g. Mechanical Engineering)
+      - name: major
+        label: Major
+        type: string
+      - name: graduation
+        label: Anticipated graduation date (e.g. May 2030)
         type: string
       - name: school
         label: School
         type: string
-      - name: course
-        label: Class name / number
-        type: string
       - name: tagline
         label: One-line headline
         type: string
+      - name: resume
+        label: Résumé (upload a PDF)
+        type: file
       - name: about
         label: About you (a short paragraph)
         type: text
@@ -43,12 +46,64 @@ content:
       - name: github
         label: GitHub URL
         type: string
-      - name: resume
-        label: Résumé (PDF)
-        type: file
+
+  - name: me1212
+    label: ME 1212 Required Work
+    type: file
+    path: content/me1212.json
+    format: json
+    fields:
+      - name: report
+        label: Team Reverse Engineering report
+        type: object
+        fields:
+          - name: title
+            label: Report title / product reverse engineered
+            type: string
+          - name: file
+            label: Report (upload a PDF)
+            type: file
+          - name: team
+            label: Team members (credit your co-contributors)
+            type: string
+          - name: responsibilities
+            label: Which parts of the report I was directly responsible for
+            type: text
+      - name: handDrawing
+        label: Hand-drawn dimensioned drawing (individual teardown)
+        type: object
+        fields:
+          - name: component
+            label: Component name
+            type: string
+          - name: drawing
+            label: Scan or photo of your hand drawing (image or PDF)
+            type: file
+          - name: photo
+            label: Photograph of the component
+            type: image
+          - name: notes
+            label: Short description (optional)
+            type: text
+      - name: fusionDrawing
+        label: Fusion 360 technical drawing (group project)
+        type: object
+        fields:
+          - name: component
+            label: Component name
+            type: string
+          - name: drawing
+            label: Fusion 360 drawing export (PDF or image)
+            type: file
+          - name: photo
+            label: Photograph of the component
+            type: image
+          - name: notes
+            label: Short description (optional)
+            type: text
 
   - name: projects
-    label: Projects
+    label: Other Projects
     type: file
     path: content/projects.json
     format: json
