@@ -143,7 +143,7 @@ content:
         type: string
 
   - name: theme
-    label: Site Theme
+    label: Site Theme (preview first at rbenn2.github.io/?preview)
     type: file
     path: content/theme.json
     format: json
@@ -154,11 +154,19 @@ content:
         options:
           values:
             - { value: light, label: "Light (graph paper)" }
-            - { value: dark, label: "Dark" }
-            - { value: blueprint, label: "Blueprint" }
-            - { value: lsu, label: "LSU purple & gold" }
+            - { value: notebook, label: "Notebook" }
             - { value: minimal, label: "Minimal black & white" }
+            - { value: slate, label: "Slate" }
             - { value: warm, label: "Warm" }
+            - { value: terracotta, label: "Terracotta" }
+            - { value: rose, label: "Rose" }
+            - { value: forest, label: "Forest" }
+            - { value: ocean, label: "Ocean" }
+            - { value: lsu, label: "LSU purple & gold" }
+            - { value: blueprint, label: "Blueprint" }
+            - { value: dark, label: "Dark" }
+            - { value: midnight, label: "Midnight" }
+            - { value: carbon, label: "Carbon (race car)" }
       - name: accent
         label: Accent color (links, highlights)
         type: select
@@ -166,12 +174,25 @@ content:
           values:
             - { value: default, label: "Theme default" }
             - { value: blue, label: "Blue" }
+            - { value: navy, label: "Navy" }
+            - { value: indigo, label: "Indigo" }
             - { value: purple, label: "Purple" }
-            - { value: gold, label: "Gold" }
-            - { value: green, label: "Green" }
+            - { value: violet, label: "Violet" }
+            - { value: pink, label: "Pink" }
+            - { value: rose, label: "Rose" }
             - { value: red, label: "Red" }
+            - { value: crimson, label: "Crimson" }
             - { value: orange, label: "Orange" }
+            - { value: amber, label: "Amber" }
+            - { value: gold, label: "Gold" }
+            - { value: lime, label: "Lime" }
+            - { value: green, label: "Green" }
+            - { value: emerald, label: "Emerald" }
             - { value: teal, label: "Teal" }
+            - { value: cyan, label: "Cyan" }
+            - { value: brown, label: "Brown" }
+            - { value: slate, label: "Slate" }
+            - { value: black, label: "Black" }
       - name: customAccent
         label: Custom accent hex code (optional, e.g. #ff6600; overrides the choice above)
         type: string

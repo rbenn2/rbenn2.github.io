@@ -241,17 +241,6 @@
   $("dialog-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
-  // Theme: preset + optional accent color from content/theme.json
-  const ACCENTS = { blue: "#2f5fd0", purple: "#5b2fb5", gold: "#c9971c", green: "#1f8a4c", red: "#c33232", orange: "#d9661f", teal: "#11808a" };
-  load("content/theme.json", {}).then((t) => {
-    t = t || {};
-    const root = document.documentElement;
-    if (has(t.theme) && t.theme !== "light") root.setAttribute("data-theme", t.theme);
-    const custom = String(t.customAccent || "").trim();
-    const accent = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(custom) ? (custom[0] === "#" ? custom : "#" + custom) : ACCENTS[t.accent];
-    if (accent) root.style.setProperty("--accent", accent);
-  });
-
   Promise.all([load("content/profile.json", {}), load("content/projects.json", []), load("content/me1212.json", {})]).then(([profile, projects, me]) => {
     renderProfile(profile || {});
     renderME1212(me || {});
