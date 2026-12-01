@@ -230,3 +230,4 @@ html[data-theme="warm"] {
   --bg: #fbf6ef; --paper: #fffdf9; --ink: #2d2118; --muted: #7d6b5c; --line: #ecdfcf;
   --accent: #c2541c; --soft-text: #54453a; --media-bg: #f3e9dc; --ph-b: #f6eee3;
 }
+.contact { margin-top: 32px; } .contact a { word-break: normal; overflow-wrap: anywhere; }

@@ -157,7 +157,7 @@
     ];
     rows.forEach(([label, val, href]) => {
       const li = el("li", null, [el("span", { class: "label", text: label })]);
-      if (has(val)) li.appendChild(el("a", { href, target: "_blank", rel: "noopener", text: val }));
+      if (has(val)) li.appendChild(el("a", { href, target: "_blank", rel: "noopener", text: String(val).replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "") }));
       else li.appendChild(el("span", { class: "hint", text: "Add your " + label.toLowerCase() }));
       contact.appendChild(li);
     });
