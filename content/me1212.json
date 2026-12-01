@@ -1,20 +1,20 @@
 {
   "report": {
-    "title": "",
-    "file": "",
-    "team": "",
-    "responsibilities": ""
+    "title": "Handheld Car Vacuum: ME 1212 Reverse Engineering Group Project",
+    "file": "/media/ME1212_Reverse_Engineering_Group_Report.pdf",
+    "team": "Daylen Jackson, Ryan Benn, Jonathan Fauria, Minh Vu, Konnor Huynh, Bence Silva",
+    "responsibilities": "I wrote the Abstract and the Human Interface system sections, including its Form, Fit, Function analysis of the grip, head and on/off switch, and I made Figure 3 (Grip and Head). I also co-wrote the Conclusion with the full team.\n\nSections in the report are labeled with each author's initials (mine are RB)."
   },
   "handDrawing": {
-    "component": "",
-    "drawing": "",
-    "photo": "",
-    "notes": ""
+    "component": "Wind-up knob",
+    "drawing": "/media/knob_hand_drawing.jpg",
+    "photo": "/media/knob_gearbox_photo.jpg",
+    "notes": "From my individual teardown of a wind-up bee toy. The knob is turned to tension the leaf spring that powers the toy. The photo shows the gearbox assembly with the knob installed."
   },
   "fusionDrawing": {
-    "component": "",
+    "component": "Handheld vacuum grip",
     "drawing": "",
-    "photo": "",
+    "photo": "/media/vacuum_photo.jpg",
     "notes": ""
   }
 }

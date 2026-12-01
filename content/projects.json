@@ -1,5 +1,25 @@
 [
   {
+    "title": "Individual Teardown: Wind-up Bee Toy",
+    "date": "Fall 2026",
+    "summary": "A full teardown and reverse-engineering analysis of a wind-up bee toy, with redesign recommendations for engineers and investors.",
+    "role": "Sole author (ME 1212)",
+    "tools": [
+      "Teardown & disassembly",
+      "Hand drafting",
+      "Functional decomposition",
+      "Cost analysis"
+    ],
+    "process": "Disassembled the toy and documented each part: gearbox and wheels, knob, wings, cam, baseplate, follower and antenna. Analyzed the form, fit and function of each, built a functional decomposition tree, and made dimensioned drawings of key parts.",
+    "results": "Recommended scaling up the toy to remove choking hazards, thickening the brittle shell, and found that at a $0.30 unit cost the product could keep about an 80% margin at $5 even after the safety improvements.",
+    "cover": "/media/windup_bee.jpg",
+    "gallery": [
+      "/media/knob_hand_drawing.jpg",
+      "/media/knob_gearbox_photo.jpg"
+    ],
+    "link": "/media/ME1212_Individual_Teardown_Report.pdf"
+  },
+  {
     "title": "TigerRacing Formula SAE EV: Drivetrain Lead",
     "date": "June 2026 – Present",
     "summary": "Leading drivetrain design for LSU's Formula SAE electric race car, from analysis and simulation through manufacturing.",
