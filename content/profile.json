@@ -5,8 +5,7 @@
   "school": "Louisiana State University",
   "tagline": "Mechanical engineering student at LSU and Drivetrain Lead for TigerRacing Formula SAE EV.",
   "resume": "/media/Ryan Benn Resume 9-15-2026.pdf",
-  "about": "I'm a Mechanical Engineering student at Louisiana State University (anticipated graduation 2029). I lead the drivetrain subsystem on TigerRacing, LSU's Formula SAE electric vehicle team, where I design in SolidWorks, check hand calculations against Ansys simulations and physical testing, and machine the parts we race.\n\nI also work as a student machinist at LSU's Advanced Manufacturing and Machining Facility, making CNC and manual parts for research labs to tolerances as tight as ±0.0005 in.",
-  "photo": "",
+  "about": "I'm a Mechanical Engineering student at Louisiana State University. I lead the drivetrain subsystem on TigerRacing, LSU's Formula SAE electric vehicle team, where I design in SolidWorks, check hand calculations against Ansys simulations and physical testing, and machine the parts we race.\n\nI also work as a student machinist at LSU's Advanced Manufacturing and Machining Facility, making CNC and manual parts for research labs to tolerances as tight as ±0.0005 in.",
   "skills": [
     "SolidWorks",
     "Fusion 360",
@@ -24,6 +23,5 @@
     "GitHub"
   ],
   "email": "ryanbenn10@gmail.com",
-  "linkedin": "",
   "github": "https://github.com/rbenn2"
 }
