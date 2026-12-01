@@ -1,5 +1,4 @@
 {
-  "theme": "light",
-  "accent": "default",
-  "customAccent": ""
+  "theme": "blueprint",
+  "accent": "blue"
 }
