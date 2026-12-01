@@ -7,7 +7,13 @@
   const has = (v) => (Array.isArray(v) ? v.some((x) => String(x || "").trim()) : String(v || "").trim() !== "");
 
   // Works whether the site lives at yourname.github.io or yourname.github.io/repo
-  const src = (p) => (p ? String(p).replace(/^\/+/, "") : "");
+  const src = (p) => {
+    if (!p) return "";
+    let s = String(p).replace(/^\/+/, "");
+    if (/^https?:/i.test(s)) return s;
+    try { s = decodeURI(s); } catch (e) {}
+    return encodeURI(s);
+  };
 
   function el(tag, attrs, children) {
     const n = document.createElement(tag);
