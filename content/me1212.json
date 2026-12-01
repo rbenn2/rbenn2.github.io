@@ -13,8 +13,7 @@
   },
   "fusionDrawing": {
     "component": "Handheld vacuum grip",
-    "drawing": "",
-    "photo": "/media/vacuum_photo.jpg",
-    "notes": ""
+    "drawing": "/media/Reverse Engineering Group project Drawing.pdf",
+    "photo": "/media/vacuum_photo.jpg"
   }
 }
