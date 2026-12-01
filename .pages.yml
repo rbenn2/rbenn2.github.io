@@ -141,3 +141,37 @@ content:
       - name: link
         label: Link to report, video or CAD files (optional)
         type: string
+
+  - name: theme
+    label: Site Theme
+    type: file
+    path: content/theme.json
+    format: json
+    fields:
+      - name: theme
+        label: Theme
+        type: select
+        options:
+          values:
+            - { value: light, label: "Light (graph paper)" }
+            - { value: dark, label: "Dark" }
+            - { value: blueprint, label: "Blueprint" }
+            - { value: lsu, label: "LSU purple & gold" }
+            - { value: minimal, label: "Minimal black & white" }
+            - { value: warm, label: "Warm" }
+      - name: accent
+        label: Accent color (links, highlights)
+        type: select
+        options:
+          values:
+            - { value: default, label: "Theme default" }
+            - { value: blue, label: "Blue" }
+            - { value: purple, label: "Purple" }
+            - { value: gold, label: "Gold" }
+            - { value: green, label: "Green" }
+            - { value: red, label: "Red" }
+            - { value: orange, label: "Orange" }
+            - { value: teal, label: "Teal" }
+      - name: customAccent
+        label: Custom accent hex code (optional, e.g. #ff6600; overrides the choice above)
+        type: string
