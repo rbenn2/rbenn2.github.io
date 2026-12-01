@@ -64,6 +64,12 @@
       const wrap = el("div", { class: "pdf" + (tall ? " tall" : "") });
       const obj = el("iframe", { src: src(path), title: label || "PDF", loading: "lazy" });
       wrap.appendChild(obj);
+      const name = decodeURIComponent(String(path).split("/").pop()).replace(/\.pdf$/i, "").replace(/[_-]+/g, " ");
+      wrap.appendChild(el("a", { class: "pdf-card", href: src(path), target: "_blank", rel: "noopener" }, [
+        el("span", { class: "pdf-icon", text: "PDF" }),
+        el("span", { class: "pdf-meta" }, [el("strong", { text: label || name }), el("span", { text: "Tap to open" })]),
+        el("span", { class: "pdf-arrow", text: "→" }),
+      ]));
       return wrap;
     }
     return el("a", { href: src(path), target: "_blank", rel: "noopener", class: "zoom" }, [el("img", { src: src(path), alt: label || "" })]);
@@ -138,6 +144,7 @@
     const photo = $("hero-photo");
     photo.innerHTML = "";
     photo.appendChild(imgOrHint(p.photo, name, "Profile photo goes here"));
+    photo.classList.toggle("empty", !has(p.photo));
 
     fill($("about-text"), p.about, "A short paragraph about you: what you study, what you like building, and what you're aiming for.");
 
@@ -175,7 +182,7 @@
 
     shown.forEach((pr) => {
       const card = el("button", { class: "card", type: "button" }, [
-        el("div", { class: "card-media" }, [imgOrHint(pr.cover, pr.title, "Cover image")]),
+        (has(pr.cover) || !has(pr.title)) ? el("div", { class: "card-media" }, [imgOrHint(pr.cover, pr.title, "Cover image")]) : null,
         el("div", { class: "card-body" }, [
           el("span", { class: "card-date" + (has(pr.date) ? "" : " hint"), text: has(pr.date) ? pr.date : "Date" }),
           el("h3", { class: has(pr.title) ? "" : "hint", text: has(pr.title) ? pr.title : "Project title" }),
@@ -195,7 +202,7 @@
   function openProject(pr) {
     const body = $("dialog-body");
     body.innerHTML = "";
-    body.appendChild(el("div", { class: "detail-cover" }, [imgOrHint(pr.cover, pr.title, "Cover image")]));
+    if (has(pr.cover) || !has(pr.title)) body.appendChild(el("div", { class: "detail-cover" }, [imgOrHint(pr.cover, pr.title, "Cover image")]));
 
     const d = el("div", { class: "detail" });
     d.appendChild(el("span", { class: "card-date" + (has(pr.date) ? "" : " hint"), text: has(pr.date) ? pr.date : "Date" }));

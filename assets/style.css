@@ -193,8 +193,6 @@ dialog::backdrop { background: rgba(20,26,36,.55); backdrop-filter: blur(3px); }
 
 @media (max-width: 860px) {
   .report, .pair { grid-template-columns: 1fr; }
-  .pdf, .pdf.tall { height: 480px; }
-  .nav nav { display: none; }
 }
 .zoom { display: block; }
 
@@ -273,3 +271,82 @@ html[data-theme="carbon"] {
 }
 html[data-theme="carbon"] body { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 6px); background-size: auto; }
 html[data-theme="carbon"] .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ===== General polish ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+h1, h2, h3 { line-height: 1.15; }
+.card-body:first-child { padding-top: 24px; }
+.pdf-card { display: none; }
+.detail h2 { line-height: 1.15; }
+
+/* ===== Phones ===== */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  main { padding: 0 18px; }
+
+  /* Navigation: brand on top, swipeable section links below */
+  .nav { flex-wrap: wrap; gap: 6px; padding: 10px 18px 8px; padding-top: max(10px, env(safe-area-inset-top)); }
+  .nav nav { display: flex; gap: 6px; width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -18px; padding: 0 18px 2px; width: calc(100% + 36px); }
+  .nav nav::-webkit-scrollbar { display: none; }
+  .nav nav a { margin: 0; flex: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; background: var(--paper); }
+  section[id] { scroll-margin-top: 100px; }
+
+  /* Hero */
+  .hero { padding: 28px 0 32px; gap: 24px; }
+  h1 { font-size: 40px; margin-bottom: 14px; }
+  .facts { grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+  .facts dd { font-size: 17px; }
+  .tagline { font-size: 17px; margin-bottom: 20px; }
+  .hero-actions .btn { flex: 1; text-align: center; }
+  .hero-photo { max-width: 240px; margin: 0 auto; box-shadow: 8px 8px 0 var(--accent-soft), 8px 8px 0 1.5px var(--accent); }
+  .hero-photo.empty { display: none; }
+
+  /* Sections */
+  .section { padding: 36px 0; }
+  .section-head { flex-wrap: wrap; gap: 6px 10px; margin-bottom: 20px; }
+  h2 { font-size: 27px; }
+  .count { flex-basis: 100%; margin-left: 0; }
+  .section-head h2 { flex: 1 1 0; min-width: 0; }
+  #resume-actions { display: none; }
+
+  /* PDFs: phones can't show them inline, so show a tap-to-open card */
+  .pdf, .pdf.tall { height: auto; border: none; background: none; overflow: visible; }
+  .pdf iframe { display: none; }
+  .pdf-card { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+  .pdf-icon { flex: none; width: 48px; height: 58px; border-radius: 6px; background: var(--accent); color: var(--on-ink); display: grid; place-items: center; font: 600 13px var(--mono); }
+  .pdf-meta { display: flex; flex-direction: column; min-width: 0; }
+  .pdf-meta strong { font-size: 16px; line-height: 1.3; }
+  .pdf-meta span { font-size: 14px; color: var(--muted); }
+  .pdf-arrow { margin-left: auto; font-size: 22px; color: var(--accent); }
+  .hint-box.doc, .hint-box.doc.tall { min-height: 140px; }
+  .report-side .btn-row { display: none; }
+
+  /* Report + drawings */
+  .report { gap: 16px; }
+  .report-side { padding: 18px; }
+  .drawing-head h3 { font-size: 22px; }
+  .pair { gap: 18px; }
+  .pair img { max-height: 70vh; object-fit: contain; }
+  #hand-drawing { margin-bottom: 36px; }
+
+  /* Project cards */
+  .grid { grid-template-columns: 1fr; gap: 16px; }
+  .card-body { padding: 18px; }
+  .card h3 { font-size: 20px; }
+
+  /* About + contact */
+  .about { gap: 22px; }
+  .about p { font-size: 16.5px; }
+  .contact { grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
+  .contact li { padding: 14px 16px; }
+
+  /* Project popup becomes a full-screen sheet */
+  dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .detail { padding: 20px 20px calc(36px + env(safe-area-inset-bottom)); }
+  .detail h2 { font-size: 25px; margin-right: 44px; }
+  .detail-cover { aspect-ratio: 16/10; }
+  .close { top: 10px; margin: 10px 10px -50px 0; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .footer { padding: 28px 18px calc(40px + env(safe-area-inset-bottom)); }
+}
