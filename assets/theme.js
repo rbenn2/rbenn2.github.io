@@ -60,7 +60,7 @@
   function buildPanel() {
     const css = `
 #tp{position:fixed;right:16px;bottom:16px;z-index:1000;width:340px;max-height:calc(100vh - 32px);overflow:auto;
-  background:#fff;color:#1d2430;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;border:1px solid #e3e6ec}
+  background:#fff;color:#1d2430;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.28);font:14px/1.45 "Times New Roman",Times,serif;border:1px solid #e3e6ec}
 #tp *{box-sizing:border-box}
 #tp header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #eceef2;position:sticky;top:0;background:#fff;border-radius:16px 16px 0 0}
 #tp header b{font-size:15px}
@@ -85,7 +85,7 @@
 #tp .row button,#tp .row a{flex:1;text-align:center;border-radius:8px;padding:7px 8px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
 #tp .ghost{border:1px solid #d5d9e1;background:#fff;color:#1d2430}
 #tp .solid{border:1px solid #1d2430;background:#1d2430;color:#fff}
-#tp-open{position:fixed;right:16px;bottom:16px;z-index:1000;border:0;border-radius:999px;padding:10px 16px;background:#1d2430;color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;display:none}
+#tp-open{position:fixed;right:16px;bottom:16px;z-index:1000;border:0;border-radius:999px;padding:10px 16px;background:#1d2430;color:#fff;font:600 14px "Times New Roman",Times,serif;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;display:none}
 @media (max-width:520px){#tp{left:8px;right:8px;width:auto;bottom:8px;max-height:60vh}}`;
     document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
 

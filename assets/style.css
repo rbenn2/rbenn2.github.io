@@ -355,3 +355,11 @@ h1, h2, h3 { line-height: 1.15; }
 .hero { grid-template-columns: 1fr; padding: 64px 0 48px; }
 .facts { margin-bottom: 0; }
 @media (max-width: 760px) { .hero { padding: 28px 0 28px; } }
+
+/* Font: Times New Roman everywhere (set after the themes so it wins) */
+html, html[data-theme] {
+  --sans: "Times New Roman", Times, serif;
+  --display: "Times New Roman", Times, serif;
+  --mono: "Times New Roman", Times, serif;
+}
+h1, h2 { letter-spacing: 0; }
