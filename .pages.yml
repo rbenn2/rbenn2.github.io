@@ -37,15 +37,6 @@ content:
         label: Skills & tools
         type: string
         list: true
-      - name: email
-        label: Email
-        type: string
-      - name: linkedin
-        label: LinkedIn URL
-        type: string
-      - name: github
-        label: GitHub URL
-        type: string
 
   - name: me1212
     label: ME 1212 Required Work

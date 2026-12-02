@@ -155,20 +155,6 @@
       skills.appendChild(el("li", { class: list.length ? "" : "hint", text: s }))
     );
 
-    const contact = $("contact-list");
-    contact.innerHTML = "";
-    const rows = [
-      ["Email", p.email, p.email ? "mailto:" + p.email : ""],
-      ["LinkedIn", p.linkedin, safeUrl(p.linkedin)],
-      ["GitHub", p.github, safeUrl(p.github)],
-    ];
-    rows.forEach(([label, val, href]) => {
-      const li = el("li", null, [el("span", { class: "label", text: label })]);
-      if (has(val)) li.appendChild(el("a", { href, target: "_blank", rel: "noopener", text: String(val).replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "") }));
-      else li.appendChild(el("span", { class: "hint", text: "Add your " + label.toLowerCase() }));
-      contact.appendChild(li);
-    });
-
     const school = has(p.school) ? " · " + p.school : "";
     $("footer-text").textContent = "© " + new Date().getFullYear() + " " + (name || "Your Name") + school;
   }
