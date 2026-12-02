@@ -1,189 +1,159 @@
 media:
   input: media
   output: /media
-
 content:
-  - name: profile
-    label: About Me & Résumé
+- name: profile
+  label: Name, Major & Résumé
+  type: file
+  path: content/profile.json
+  format: json
+  fields:
+  - name: name
+    label: Your name
+    type: string
+  - name: major
+    label: Major
+    type: string
+  - name: graduation
+    label: Anticipated graduation date (e.g. May 2030)
+    type: string
+  - name: resume
+    label: Résumé (upload a PDF)
     type: file
-    path: content/profile.json
-    format: json
+- name: me1212
+  label: ME 1212 Required Work
+  type: file
+  path: content/me1212.json
+  format: json
+  fields:
+  - name: report
+    label: Team Reverse Engineering report
+    type: object
     fields:
-      - name: name
-        label: Your name
-        type: string
-      - name: major
-        label: Major
-        type: string
-      - name: graduation
-        label: Anticipated graduation date (e.g. May 2030)
-        type: string
-      - name: school
-        label: School
-        type: string
-      - name: tagline
-        label: One-line headline
-        type: string
-      - name: resume
-        label: Résumé (upload a PDF)
-        type: file
-      - name: about
-        label: About you (a short paragraph)
-        type: text
-      - name: photo
-        label: Profile photo
-        type: image
-      - name: skills
-        label: Skills & tools
-        type: string
-        list: true
-
-  - name: me1212
-    label: ME 1212 Required Work
-    type: file
-    path: content/me1212.json
-    format: json
+    - name: title
+      label: Report title / product reverse engineered
+      type: string
+    - name: file
+      label: Report (upload a PDF)
+      type: file
+    - name: team
+      label: Team members (credit your co-contributors)
+      type: string
+    - name: responsibilities
+      label: Which parts of the report I was directly responsible for
+      type: text
+  - name: handDrawing
+    label: Hand-drawn dimensioned drawing (individual teardown)
+    type: object
     fields:
-      - name: report
-        label: Team Reverse Engineering report
-        type: object
-        fields:
-          - name: title
-            label: Report title / product reverse engineered
-            type: string
-          - name: file
-            label: Report (upload a PDF)
-            type: file
-          - name: team
-            label: Team members (credit your co-contributors)
-            type: string
-          - name: responsibilities
-            label: Which parts of the report I was directly responsible for
-            type: text
-      - name: handDrawing
-        label: Hand-drawn dimensioned drawing (individual teardown)
-        type: object
-        fields:
-          - name: component
-            label: Component name
-            type: string
-          - name: drawing
-            label: Scan or photo of your hand drawing (image or PDF)
-            type: file
-          - name: photo
-            label: Photograph of the component
-            type: image
-          - name: notes
-            label: Short description (optional)
-            type: text
-      - name: fusionDrawing
-        label: Fusion 360 technical drawing (group project)
-        type: object
-        fields:
-          - name: component
-            label: Component name
-            type: string
-          - name: drawing
-            label: Fusion 360 drawing export (PDF or image)
-            type: file
-          - name: photo
-            label: Photograph of the component
-            type: image
-          - name: notes
-            label: Short description (optional)
-            type: text
-
-  - name: projects
-    label: Other Projects
-    type: file
-    path: content/projects.json
-    format: json
-    list: true
+    - name: component
+      label: Component name
+      type: string
+    - name: drawing
+      label: Scan or photo of your hand drawing (image or PDF)
+      type: file
+    - name: photo
+      label: Photograph of the component
+      type: image
+  - name: fusionDrawing
+    label: Fusion 360 technical drawing (group project)
+    type: object
     fields:
-      - name: title
-        label: Project title
-        type: string
-      - name: date
-        label: Date (e.g. Fall 2026)
-        type: string
-      - name: summary
-        label: Short summary (1–2 sentences, shown on the card)
-        type: text
-      - name: role
-        label: My role
-        type: string
-      - name: tools
-        label: Tools & methods used
-        type: string
-        list: true
-      - name: process
-        label: What I did / design process
-        type: text
-      - name: results
-        label: Results & what I learned
-        type: text
-      - name: cover
-        label: Cover image
-        type: image
-      - name: gallery
-        label: More images
-        type: image
-        list: true
-      - name: link
-        label: Link to report, video or CAD files (optional)
-        type: string
-
+    - name: component
+      label: Component name
+      type: string
+    - name: drawing
+      label: Fusion 360 drawing export (PDF or image)
+      type: file
+    - name: photo
+      label: Photograph of the component
+      type: image
+- name: theme
+  label: Site Theme (preview first at rbenn2.github.io/?preview)
+  type: file
+  path: content/theme.json
+  format: json
+  fields:
   - name: theme
-    label: Site Theme (preview first at rbenn2.github.io/?preview)
-    type: file
-    path: content/theme.json
-    format: json
-    fields:
-      - name: theme
-        label: Theme
-        type: select
-        options:
-          values:
-            - { value: light, label: "Light (graph paper)" }
-            - { value: notebook, label: "Notebook" }
-            - { value: minimal, label: "Minimal black & white" }
-            - { value: slate, label: "Slate" }
-            - { value: warm, label: "Warm" }
-            - { value: terracotta, label: "Terracotta" }
-            - { value: rose, label: "Rose" }
-            - { value: forest, label: "Forest" }
-            - { value: ocean, label: "Ocean" }
-            - { value: lsu, label: "LSU purple & gold" }
-            - { value: blueprint, label: "Blueprint" }
-            - { value: dark, label: "Dark" }
-            - { value: midnight, label: "Midnight" }
-            - { value: carbon, label: "Carbon (race car)" }
-      - name: accent
-        label: Accent color (links, highlights)
-        type: select
-        options:
-          values:
-            - { value: default, label: "Theme default" }
-            - { value: blue, label: "Blue" }
-            - { value: navy, label: "Navy" }
-            - { value: indigo, label: "Indigo" }
-            - { value: purple, label: "Purple" }
-            - { value: violet, label: "Violet" }
-            - { value: pink, label: "Pink" }
-            - { value: rose, label: "Rose" }
-            - { value: red, label: "Red" }
-            - { value: crimson, label: "Crimson" }
-            - { value: orange, label: "Orange" }
-            - { value: amber, label: "Amber" }
-            - { value: gold, label: "Gold" }
-            - { value: lime, label: "Lime" }
-            - { value: green, label: "Green" }
-            - { value: emerald, label: "Emerald" }
-            - { value: teal, label: "Teal" }
-            - { value: cyan, label: "Cyan" }
-            - { value: brown, label: "Brown" }
-            - { value: slate, label: "Slate" }
-            - { value: black, label: "Black" }
-      - name: customAccent
-        label: Custom accent hex code (optional, e.g. #ff6600; overrides the choice above)
-        type: string
+    label: Theme
+    type: select
+    options:
+      values:
+      - value: light
+        label: Light (graph paper)
+      - value: notebook
+        label: Notebook
+      - value: minimal
+        label: Minimal black & white
+      - value: slate
+        label: Slate
+      - value: warm
+        label: Warm
+      - value: terracotta
+        label: Terracotta
+      - value: rose
+        label: Rose
+      - value: forest
+        label: Forest
+      - value: ocean
+        label: Ocean
+      - value: lsu
+        label: LSU purple & gold
+      - value: blueprint
+        label: Blueprint
+      - value: dark
+        label: Dark
+      - value: midnight
+        label: Midnight
+      - value: carbon
+        label: Carbon (race car)
+  - name: accent
+    label: Accent color (links, highlights)
+    type: select
+    options:
+      values:
+      - value: default
+        label: Theme default
+      - value: blue
+        label: Blue
+      - value: navy
+        label: Navy
+      - value: indigo
+        label: Indigo
+      - value: purple
+        label: Purple
+      - value: violet
+        label: Violet
+      - value: pink
+        label: Pink
+      - value: rose
+        label: Rose
+      - value: red
+        label: Red
+      - value: crimson
+        label: Crimson
+      - value: orange
+        label: Orange
+      - value: amber
+        label: Amber
+      - value: gold
+        label: Gold
+      - value: lime
+        label: Lime
+      - value: green
+        label: Green
+      - value: emerald
+        label: Emerald
+      - value: teal
+        label: Teal
+      - value: cyan
+        label: Cyan
+      - value: brown
+        label: Brown
+      - value: slate
+        label: Slate
+      - value: black
+        label: Black
+  - name: customAccent
+    label: Custom accent hex code (optional, e.g.
+    type: string

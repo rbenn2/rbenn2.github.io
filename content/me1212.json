@@ -8,8 +8,7 @@
   "handDrawing": {
     "component": "Wind-up knob",
     "drawing": "/media/knob_hand_drawing.jpg",
-    "photo": "/media/knob_gearbox_photo.jpg",
-    "notes": "From my individual teardown of a wind-up bee toy. The knob is turned to tension the leaf spring that powers the toy. The photo shows the gearbox assembly with the knob installed."
+    "photo": "/media/knob_gearbox_photo.jpg"
   },
   "fusionDrawing": {
     "component": "Handheld vacuum grip",

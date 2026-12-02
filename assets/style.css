@@ -350,3 +350,8 @@ h1, h2, h3 { line-height: 1.15; }
 
   .footer { padding: 28px 18px calc(40px + env(safe-area-inset-bottom)); }
 }
+
+/* Required-items-only layout */
+.hero { grid-template-columns: 1fr; padding: 64px 0 48px; }
+.facts { margin-bottom: 0; }
+@media (max-width: 760px) { .hero { padding: 28px 0 28px; } }
